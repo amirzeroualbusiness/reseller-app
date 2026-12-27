@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <title>%WEB_TITLE%</title>
+    <script>
+      // Take the login key out of the address bar before anything else runs, so it does not stay in the browser history.
+      if (/(access_token|error_code)=/.test(location.hash)) {
+        window.loginLink = location.hash.slice(1);
+        history.replaceState(null, '', location.pathname);
+      }
+    </script>
+    <style>
+      html, body { height: 100%; margin: 0; }
+      body { overflow: hidden; }
+      #root { display: flex; height: 100%; flex: 1; }
+    </style>
+  </head>
+  <body>
+    <noscript>Activa JavaScript para usar la app.</noscript>
+    <div id="root"></div>
+  </body>
+</html>

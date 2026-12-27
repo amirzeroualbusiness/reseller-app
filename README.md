@@ -31,7 +31,7 @@ Checks: `npm run typecheck`, `npm test`, `npm run test:db` (needs PostgreSQL 16)
 
 - [x] Create the Supabase project (EU region) and apply the migration
 - [ ] Turn on daily backups (paid Supabase plan) and two-step login for the owner
-- [ ] Email: own SMTP sender, and the sign-in email template must show `{{ .Token }}` so people receive a code
+- [ ] Email: own SMTP sender first (the free plan cannot edit email templates without it), then show `{{ .Token }}` in the "Magic link" and "Confirm sign up" templates so people receive a code. The phone app only accepts codes; the web test version also accepts the link
 - [ ] Set `REVENUECAT_WEBHOOK_SECRET` (32+ random characters) and deploy the webhook
 - [ ] Add the purchase screen (RevenueCat, Apple and Google products). RevenueCat user id = Supabase user id
 - [ ] Test on real Android and iPhone devices: camera, app lock, sharing

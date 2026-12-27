@@ -1,12 +1,13 @@
 import { useState } from 'react';
+import { Platform } from 'react-native';
 import { router } from 'expo-router';
-import { db } from '../lib/api';
+import { db, linkFailed } from '../lib/api';
 import { useStore } from '../lib/store';
 import { Btn, Field, Screen, Txt } from '../lib/ui';
 
 export default function Login() {
   const { T, explain, lang, setLang } = useStore();
-  const [email, setEmail] = useState(''), [code, setCode] = useState(''), [sent, setSent] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState('');
+  const [email, setEmail] = useState(''), [code, setCode] = useState(''), [sent, setSent] = useState(false), [busy, setBusy] = useState(false), [error, setError] = useState(linkFailed ? T('El enlace ha caducado o ya se usó. Pide otro.', 'The link expired or was already used. Ask for a new one.') : '');
   const mail = email.trim().toLowerCase();
   async function run(f: () => Promise<{ error: Error | null }>, ok?: () => void) {
     setBusy(true); setError('');
@@ -19,7 +20,7 @@ export default function Login() {
       ? <Btn title={T('Entrar', 'Sign in')} busy={busy} disabled={!/^\d{6,8}$/.test(code.trim())} onPress={verify} />
       : <Btn title={T('Enviar código', 'Send code')} busy={busy} disabled={!/^\S+@\S+\.\S+$/.test(mail)} onPress={send} />}>
       {sent ? <>
-        <Txt>{T('Escribe el código que enviamos a', 'Type the code we sent to')} {mail}</Txt>
+        <Txt>{Platform.OS === 'web' ? T('Abre el enlace del email, o escribe el código, que enviamos a', 'Open the link, or type the code, in the email we sent to') : T('Escribe el código que enviamos a', 'Type the code we sent to')} {mail}</Txt>
         <Field key="code" label={T('Código', 'Code')} value={code} onChangeText={setCode} keyboardType="number-pad" autoComplete="one-time-code" textContentType="oneTimeCode" maxLength={8} autoFocus />
         <Btn kind="text" title={T('Usar otro email', 'Use another email')} onPress={() => { setSent(false); setCode(''); setError(''); }} />
       </> : <>

@@ -7,9 +7,18 @@ import { secure } from './storage';
 const url = process.env.EXPO_PUBLIC_SUPABASE_URL ?? '';
 const key = process.env.EXPO_PUBLIC_SUPABASE_KEY ?? '';
 export const configured = url !== '' && key !== '';
+// The web test version also accepts the link in Supabase's default email. The phone app uses codes only.
+// public/index.html has already moved it out of the address bar.
+const page = globalThis as { loginLink?: string };
+const link = new URLSearchParams(page.loginLink ?? '');
+delete page.loginLink;
+export const linkFailed = link.has('error_code');
+
 export const db = createClient(url || 'https://not-configured.invalid', key || 'none', {
   auth: { storage: secure, storageKey: 'session', persistSession: true, autoRefreshToken: true, detectSessionInUrl: false },
 });
+const access_token = link.get('access_token'), refresh_token = link.get('refresh_token');
+if (access_token && refresh_token) void db.auth.setSession({ access_token, refresh_token }).catch(() => undefined);
 
 const FIELDS = 'id,name,category,paid_cents,bought_from,place,bought_on,photo_path,sold_on,platform,sale_cents,fee_cents,ship_cents';
 export type Draft = Pick<Item, 'name' | 'category' | 'paid_cents' | 'bought_from' | 'place' | 'bought_on'>;
