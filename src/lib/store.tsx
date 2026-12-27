@@ -61,7 +61,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         const m = e instanceof Error ? e.message : '';
         if (m.includes('free_limit')) return T('El plan gratis permite 20 artículos en venta.', 'The free plan allows 20 items for sale.');
         if (/fetch|network/i.test(m)) return T('Sin conexión. Inténtalo otra vez.', 'No connection. Try again.');
-        if (/rate limit|security purposes/i.test(m)) return T('Espera un minuto antes de pedir otro código.', 'Wait a minute before asking for another code.');
+        if (/rate limit/i.test(m)) return T('Se han enviado demasiados emails. Prueba otra vez dentro de una hora.', 'Too many emails were sent. Try again in an hour.');
+        if (/security purposes/i.test(m)) return T('Espera un minuto antes de pedir otro código.', 'Wait a minute before asking for another code.');
         if (/token|otp/i.test(m)) return T('El código no es correcto o ha caducado.', 'The code is wrong or has expired.');
         return T('No se pudo guardar. Inténtalo otra vez.', 'It did not work. Try again.');
       },
