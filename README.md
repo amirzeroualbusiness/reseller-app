@@ -29,7 +29,8 @@ Checks: `npm run typecheck`, `npm test`, `npm run test:db` (needs PostgreSQL 16)
 
 ## Before launch
 
-- [ ] Create the Supabase project (EU region), apply the migration, turn on daily backups and two-step login for the owner
+- [x] Create the Supabase project (EU region) and apply the migration
+- [ ] Turn on daily backups (paid Supabase plan) and two-step login for the owner
 - [ ] Email: own SMTP sender, and the sign-in email template must show `{{ .Token }}` so people receive a code
 - [ ] Set `REVENUECAT_WEBHOOK_SECRET` (32+ random characters) and deploy the webhook
 - [ ] Add the purchase screen (RevenueCat, Apple and Google products). RevenueCat user id = Supabase user id
